@@ -20,7 +20,7 @@
 
 | 한글컬럼명      | 영문컬럼명  | 타입           | NULL 여부 | 설명                                                                                                       |
 | --------------- | ----------- | -------------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
-| 토큰 아이디(PK) | id          | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                         |
+| 토큰 아이디(PK) | id          | INT UNSIGNED   | NOT NULL   | PK                                                                                         |
 | 유저 아이디(FK)  | user_id     | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 토큰을 발급할 수 있기에 FK로 설정하였습니다.                                    |
 | refresh 토큰      | token       | VARCHAR(2048)  | NOT NULL   | Azure AD, AWS Cognito 같은 토큰 길이가 매우 긴 경우를 대비해 크기를 2048로 설정하였습니다.                  |
 | 만료 시간        | expired_at  | INT UNSIGNED   | NOT NULL   | 각 리프레시 토큰의 만료 시간입니다. 단위는 OAuth에서 제공하는 리프레시 토큰과 단위가 같도록 초로 설정하였습니다. |
@@ -29,7 +29,7 @@
 
 | 한글컬럼명       | 영문컬럼명   | 타입           | NULL 여부 | 설명                                                                                                     |
 | ---------------- | ----------- | -------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
-| OAuth 아이디(PK) | id          | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                       |
+| OAuth 아이디(PK) | id          | INT UNSIGNED   | NOT NULL   | PK                                                                                       |
 | 유저 아이디(FK)   | user_id     | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 OAuth를 이용할 수 있기에 FK로 설정하였습니다.                               |
 | 서비스 제공자     | provider    | VARCHAR(20)    | NOT NULL   | OAuth 제공 서비스명 ex)google, kakao, naver 등의 이름을 영문명으로 기록하기 위해 크기를 20으로 설정하였습니다 |
 | 서비스 아이디     | provider_id | VARCHAR(50)    | NOT NULL   | OAuth Provider에서 제공하는 사용자 ID는 약 30자까지이기에 여유를 두고 크기를 50으로 설정하였습니다.         |
@@ -74,7 +74,7 @@
 
 | 한글컬럼명         | 영문컬럼명     | 타입         | NULL 여부 | 설명                                                                                           |
 | ------------------ | ------------- | ------------ | ---------- | ---------------------------------------------------------------------------------------------- |
-| 이미지 아이디(PK)   | id            | INT UNSIGNED | NOT NULL   | PK, AUTO_INCREMENT                                                                             |
+| 이미지 아이디(PK)   | id            | INT UNSIGNED | NOT NULL   | PK                                                                             |
 | 공구 아이디(FK)     | post_id       | INT UNSIGNED | NOT NULL   | FK(Post.id) 공구글이 존재해야 이미지를 삽입할 수 있기에 FK로 설정하였습니다.              |
 | 이미지 url        | url           | VARCHAR(512) | NOT NULL   | 보안 토큰이 사용된 URL은 길이가 길어질 수 있어 크기를 512로 설정하였습니다. 이미지는 AWS 버킷을 사용해 관리할 예정입니다. |
 | 리사이즈 이미지 url | resized_url   | VARCHAR(512) | NULL       | 사이즈가 초과된 이미지를 리사이즈 후 저장하기 위한 컬럼입니다. AWS 버킷을 이용하여 리사이징 후 저장할 예정입니다. |
@@ -85,7 +85,7 @@
 
 | 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 설명                                                                                                              |
 | ---------------- | ------------- | -------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| 역할 아이디(PK)   | id            | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                                |
+| 역할 아이디(PK)   | id            | INT UNSIGNED   | NOT NULL   | PK                                                                                                |
 | 유저 아이디(FK)    | user_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 역할을 부여할 수 있기에 FK로 설정하였습니다.                                         |
 | 공구 아이디(FK)    | post_id       | INT UNSIGNED   | NOT NULL   | FK(Post.id) 공구가 존재하여야 해당 공구 내 유저의 역할을 부여할 수 있기에 FK로 설정하였습니다.                  |
 | 역할명           | role          | ENUM           | NOT NULL   | (HOST, PARTICIPANT, ADMIN) 역할 부여 칼럼입니다                                                                |
@@ -94,7 +94,7 @@
 
 | 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 설명                                                                                                            |
 | ---------------- | ------------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
-| 관심 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                              |
+| 관심 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK                                                                                              |
 | 유저 아이디(FK)    | user_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 관심 목록 등록을 할 수 있기에 FK로 설정하였습니다.                                   |
 | 공구 아이디(FK)    | post_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 공구가 존재해야 유저의 관심 목록에 등록될 수 있기에 FK로 설정하였습니다.                            |
 
@@ -102,7 +102,7 @@
 
 | 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 설명                                                                                                            |
 | ---------------- | ------------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
-| 주문 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                              |
+| 주문 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK                                                                                              |
 | 유저 아이디(FK)    | user_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 주문을 할 수 있기에 FK로 설정하였습니다.                                             |
 | 공구 아이디(FK)    | post_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 공구가 존재해야 해당 공구내 주문이 발생하기에 FK로 설정하였습니다.                                  |
 | 주문 상태        | order_status  | VARCHAR(20)    | NOT NULL   | (PENDING, PAID) 주문을 넣었을 때, 주문만 넣어진 상태인지, 결제까지 완료된 상태인지를 판별하기 위한 컬럼입니다. 추후 주문 상태를 더 분리할 수도 있기에 VARCHAR(20)으로 설정했습니다. |
