@@ -38,7 +38,7 @@
 
 ### UserAccount
 
-| 한글컬럼명    | 영문컬럼명      | 타입         | NULL 여부 |      |
+| 한글컬럼명    | 영문컬럼명      | 타입         | NULL 여부 |   설명   |
 | ------------- | -------------- | ------------ | ---------- | ---- |
 | 계좌 아이디    | id             | INT UNSIGNED | NOT NULL   | PK  |
 | 유저 아이디(FK) | user_id        | INT UNSIGNED | NOT NULL   | 계좌를 가지는 사용자가 반드시 존재해야 하므로 user_id를 FK로 받습니다. |
@@ -92,7 +92,7 @@
 
 ### Wish
 
-| 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 비고                                                                                                            |
+| 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 설명                                                                                                            |
 | ---------------- | ------------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
 | 관심 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                              |
 | 유저 아이디(FK)    | user_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 관심 목록 등록을 할 수 있기에 FK로 설정하였습니다.                                   |
@@ -100,7 +100,7 @@
 
 ### Order
 
-| 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 비고                                                                                                            |
+| 한글컬럼명       | 영문컬럼명    | 타입           | NULL 여부 | 설명                                                                                                            |
 | ---------------- | ------------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
 | 주문 아이디(PK)    | id            | INT UNSIGNED   | NOT NULL   | PK, AUTO_INCREMENT                                                                                              |
 | 유저 아이디(FK)    | user_id       | INT UNSIGNED   | NOT NULL   | FK(User.id) 유저가 존재해야 주문을 할 수 있기에 FK로 설정하였습니다.                                             |
@@ -117,7 +117,7 @@
 | ---------------- | --------------- | -------------- | ---------- | ------------------------------------------------------------------------------------------------------ |
 | 결제 아이디(PK)   | id              | INT UNSIGNED   | NOT NULL   | PK                                                                                                      |
 | 주문 아이디(FK)    | order_id        | INT UNSIGNED   | NOT NULL   | 결제는 특정 주문의 하위 개념이므로 order_id를 FK로 연결했습니다.                                        |
-| 결제 수단        | payment_method  | VARCHAR(20)    | NOT NULL   | CARD, VIRTUAL_ACCOUNT, KAKAOPAY, TOSSPAY … 등 PG사 공통 코드 길이가 20자를 넘지 않으므로 20으로 제한했습니다. |
+| 결제 수단        | payment_method  | VARCHAR(20)    | NOT NULL   | PG사 공통 코드 길이가 20자를 넘지 않으므로 20으로 제한했습니다. |
 | 결제 키          | payment_key     | VARCHAR(100)   | NOT NULL   | PG사가 발행하는 고유 식별자(예: TossPayments paymentKey, KakaoPay tid)입니다. 최대 40–50자 수준이지만 불확실성에 대비해 100자로 잡았습니다. |
 | 결제 금액        | paid_amount     | INT UNSIGNED   | NOT NULL   | 원화 단위(정수)로 저장합니다.                                                                            |
 | 결제 상태        | payment_status  | VARCHAR(20)    | NOT NULL   | PENDING, SUCCESS, FAILED, CANCELED의 결제 상태를 저장합니다. 확장성과 유연성을 위해 VARCHAR로 지정했습니다। |
